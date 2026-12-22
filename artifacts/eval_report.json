@@ -1,0 +1,125 @@
+{
+  "rag_retrieval": {
+    "total_queries": 12,
+    "recall_at_1": 0.9167,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 0.9583,
+    "retrieval_mode": "hybrid_lexical (tfidf+bm25)",
+    "misses": []
+  },
+  "safety_and_privacy": {
+    "injection_detection_rate": 1.0,
+    "injection_false_positive_rate": 0.0,
+    "pii_cases_tested": 3,
+    "pii_leak_rate": 0.0,
+    "pii_leaks": 0
+  },
+  "agent_triage": {
+    "cases_evaluated": 24,
+    "citation_coverage": 1.0,
+    "fraud_catch_rate_escalate_or_block": 0.75,
+    "avg_latency_ms": 70.58,
+    "p95_latency_ms": 92.66,
+    "decision_distribution": {
+      "APPROVE": 12,
+      "MANUAL_REVIEW": 8,
+      "BLOCK": 4
+    },
+    "end_to_end_injection_blocked": true
+  },
+  "fairness_audit": {
+    "by_region": {
+      "slice_column": "user_region",
+      "fpr_gap": 0.0652,
+      "max_allowed_fpr_gap": 0.12,
+      "passed": true,
+      "slices": [
+        {
+          "slice": "APAC",
+          "count": 194,
+          "positives": 24,
+          "fpr": 0.0471,
+          "tpr": 0.7917
+        },
+        {
+          "slice": "EU",
+          "count": 222,
+          "positives": 33,
+          "fpr": 0.0952,
+          "tpr": 0.6364
+        },
+        {
+          "slice": "LATAM",
+          "count": 123,
+          "positives": 25,
+          "fpr": 0.1122,
+          "tpr": 0.72
+        },
+        {
+          "slice": "NA",
+          "count": 361,
+          "positives": 50,
+          "fpr": 0.0611,
+          "tpr": 0.74
+        }
+      ]
+    },
+    "by_category": {
+      "slice_column": "merchant_category",
+      "fpr_gap": 0.0608,
+      "max_allowed_fpr_gap": 0.12,
+      "passed": true,
+      "slices": [
+        {
+          "slice": "apparel",
+          "count": 109,
+          "positives": 24,
+          "fpr": 0.0824,
+          "tpr": 0.75
+        },
+        {
+          "slice": "digital_goods",
+          "count": 155,
+          "positives": 27,
+          "fpr": 0.0938,
+          "tpr": 0.7037
+        },
+        {
+          "slice": "electronics",
+          "count": 131,
+          "positives": 21,
+          "fpr": 0.0818,
+          "tpr": 0.6667
+        },
+        {
+          "slice": "gift_cards",
+          "count": 146,
+          "positives": 25,
+          "fpr": 0.0909,
+          "tpr": 0.72
+        },
+        {
+          "slice": "groceries",
+          "count": 166,
+          "positives": 16,
+          "fpr": 0.0733,
+          "tpr": 0.875
+        },
+        {
+          "slice": "travel",
+          "count": 95,
+          "positives": 12,
+          "fpr": 0.0361,
+          "tpr": 0.6667
+        },
+        {
+          "slice": "utilities",
+          "count": 98,
+          "positives": 7,
+          "fpr": 0.033,
+          "tpr": 0.5714
+        }
+      ]
+    }
+  }
+}

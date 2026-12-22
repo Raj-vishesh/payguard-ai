@@ -1,0 +1,373 @@
+{
+  "dataset": {
+    "total_transactions": 6000,
+    "train_rows": 4200,
+    "val_rows": 900,
+    "test_rows": 900,
+    "fraud_rate": 0.147,
+    "disputes_count": 753
+  },
+  "graph": {
+    "stats": {
+      "total_nodes": 3502,
+      "total_edges": 8960,
+      "user_nodes": 799,
+      "device_nodes": 1582,
+      "ip_nodes": 1041,
+      "merchant_nodes": 80
+    },
+    "detected_rings": [
+      {
+        "device_id": "DEV-RING-1",
+        "linked_user_count": 7,
+        "sample_users": [
+          "U0001",
+          "U0002",
+          "U0003",
+          "U0004",
+          "U0005",
+          "U0006"
+        ]
+      },
+      {
+        "device_id": "DEV-RING-2",
+        "linked_user_count": 7,
+        "sample_users": [
+          "U0009",
+          "U0010",
+          "U0011",
+          "U0012",
+          "U0013",
+          "U0014"
+        ]
+      },
+      {
+        "device_id": "DEV-RING-4",
+        "linked_user_count": 7,
+        "sample_users": [
+          "U0025",
+          "U0026",
+          "U0027",
+          "U0028",
+          "U0029",
+          "U0030"
+        ]
+      },
+      {
+        "device_id": "DEV-RING-3",
+        "linked_user_count": 6,
+        "sample_users": [
+          "U0017",
+          "U0018",
+          "U0019",
+          "U0020",
+          "U0021",
+          "U0023"
+        ]
+      },
+      {
+        "device_id": "DEV-TMP-4374",
+        "linked_user_count": 3,
+        "sample_users": [
+          "U0059",
+          "U0333",
+          "U0380"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "logistic_regression": {
+      "threshold": 0.58,
+      "roc_auc": 0.8798,
+      "pr_auc": 0.7175,
+      "f1": 0.6812,
+      "precision": 0.6528,
+      "recall": 0.7121,
+      "brier_score": 0.1121,
+      "business_cost": 5460.0,
+      "pr_auc_ci_95": {
+        "low": 0.6343,
+        "high": 0.7942,
+        "confidence": 0.95
+      }
+    },
+    "random_forest": {
+      "threshold": 0.35,
+      "roc_auc": 0.8633,
+      "pr_auc": 0.6852,
+      "f1": 0.6714,
+      "precision": 0.6291,
+      "recall": 0.7197,
+      "brier_score": 0.0859,
+      "business_cost": 5448.0,
+      "pr_auc_ci_95": {
+        "low": 0.6037,
+        "high": 0.766,
+        "confidence": 0.95
+      }
+    },
+    "pytorch_mlp": {
+      "threshold": 0.47,
+      "roc_auc": 0.8743,
+      "pr_auc": 0.7196,
+      "f1": 0.6644,
+      "precision": 0.6115,
+      "recall": 0.7273,
+      "brier_score": 0.1061,
+      "business_cost": 5418.0,
+      "pr_auc_ci_95": {
+        "low": 0.645,
+        "high": 0.7928,
+        "confidence": 0.95
+      },
+      "epochs_trained": 25,
+      "pos_weight": 5.81
+    }
+  },
+  "statistical_tests": {
+    "rf_vs_logreg_mcnemar": {
+      "chi2": 0.5926,
+      "p_value": 0.44142,
+      "a_only_correct": 16,
+      "b_only_correct": 11,
+      "significant_0_05": false
+    },
+    "mlp_vs_logreg_mcnemar": {
+      "chi2": 3.3684,
+      "p_value": 0.06646,
+      "a_only_correct": 14,
+      "b_only_correct": 5,
+      "significant_0_05": false
+    }
+  },
+  "bandit_rl": {
+    "epsilon": 0.12,
+    "arms": [
+      {
+        "threshold": 0.25,
+        "pulls": 409,
+        "avg_reward": -6.455
+      },
+      {
+        "threshold": 0.35,
+        "pulls": 110,
+        "avg_reward": -7.691
+      },
+      {
+        "threshold": 0.45,
+        "pulls": 1929,
+        "avg_reward": -6.112
+      },
+      {
+        "threshold": 0.55,
+        "pulls": 141,
+        "avg_reward": -6.511
+      },
+      {
+        "threshold": 0.65,
+        "pulls": 111,
+        "avg_reward": -6.973
+      }
+    ],
+    "selected_threshold": 0.45,
+    "bandit_total_cost": 5628.0,
+    "naive_0_50_total_cost": 5484.0,
+    "cost_savings_vs_naive": -144.0
+  },
+  "sql_highlights": {
+    "top_risky_merchants": [
+      {
+        "merchant_id": "M062",
+        "category": "gift_cards",
+        "region": "EU",
+        "tx_count": 77,
+        "fraud_count": 25,
+        "observed_fraud_pct": 32.47,
+        "cb_rate_pct": 3.59
+      },
+      {
+        "merchant_id": "M044",
+        "category": "digital_goods",
+        "region": "LATAM",
+        "tx_count": 73,
+        "fraud_count": 20,
+        "observed_fraud_pct": 27.4,
+        "cb_rate_pct": 2.92
+      },
+      {
+        "merchant_id": "M042",
+        "category": "digital_goods",
+        "region": "EU",
+        "tx_count": 73,
+        "fraud_count": 19,
+        "observed_fraud_pct": 26.03,
+        "cb_rate_pct": 2.29
+      },
+      {
+        "merchant_id": "M077",
+        "category": "digital_goods",
+        "region": "LATAM",
+        "tx_count": 78,
+        "fraud_count": 20,
+        "observed_fraud_pct": 25.64,
+        "cb_rate_pct": 2.43
+      },
+      {
+        "merchant_id": "M072",
+        "category": "electronics",
+        "region": "EU",
+        "tx_count": 76,
+        "fraud_count": 19,
+        "observed_fraud_pct": 25.0,
+        "cb_rate_pct": 2.13
+      },
+      {
+        "merchant_id": "M056",
+        "category": "electronics",
+        "region": "NA",
+        "tx_count": 82,
+        "fraud_count": 20,
+        "observed_fraud_pct": 24.39,
+        "cb_rate_pct": 1.69
+      },
+      {
+        "merchant_id": "M050",
+        "category": "electronics",
+        "region": "EU",
+        "tx_count": 73,
+        "fraud_count": 17,
+        "observed_fraud_pct": 23.29,
+        "cb_rate_pct": 2.63
+      },
+      {
+        "merchant_id": "M003",
+        "category": "gift_cards",
+        "region": "EU",
+        "tx_count": 88,
+        "fraud_count": 19,
+        "observed_fraud_pct": 21.59,
+        "cb_rate_pct": 3.04
+      }
+    ],
+    "region_summary": [
+      {
+        "region": "LATAM",
+        "tx_count": 839,
+        "avg_amount": 110.43,
+        "fraud_count": 132,
+        "fraud_rate_pct": 15.73
+      },
+      {
+        "region": "APAC",
+        "tx_count": 1350,
+        "avg_amount": 108.34,
+        "fraud_count": 201,
+        "fraud_rate_pct": 14.89
+      },
+      {
+        "region": "EU",
+        "tx_count": 1530,
+        "avg_amount": 102.55,
+        "fraud_count": 221,
+        "fraud_rate_pct": 14.44
+      },
+      {
+        "region": "NA",
+        "tx_count": 2281,
+        "avg_amount": 98.44,
+        "fraud_count": 328,
+        "fraud_rate_pct": 14.38
+      }
+    ]
+  },
+  "tool_manifests": [
+    {
+      "name": "pii_and_safety_screen",
+      "description": "Redact PII (cards, emails, phones, SSNs) and detect prompt injection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "sql_user_history",
+      "description": "Fetch user transaction volume, velocity, and dispute history via SQL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "name": "graph_ring_check",
+      "description": "Inspect shared-device and shared-IP fraud-ring links in NetworkX graph.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "ip_address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "device_id",
+          "ip_address"
+        ]
+      }
+    },
+    {
+      "name": "ml_fraud_score",
+      "description": "Score transaction fraud probability with the calibrated ML ensemble.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "features"
+        ]
+      }
+    },
+    {
+      "name": "rag_policy_search",
+      "description": "Retrieve relevant PayPal-style risk/compliance policies with citations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "top_k": {
+            "type": "integer",
+            "default": 3
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}
