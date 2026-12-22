@@ -59,6 +59,11 @@ class RagSearchRequest(BaseModel):
     top_k: int = 3
 
 
+@app.get("/health")
+def health_check() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.get("/")
 def serve_dashboard() -> FileResponse:
     index_path = WEB_DIR / "index.html"
