@@ -1,5 +1,7 @@
 # PayGuard AI — Payment Fraud Investigation, Policy RAG & Evaluation System
 
+[![CI](https://github.com/Raj-vishesh/payguard-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Raj-vishesh/payguard-ai/actions/workflows/ci.yml)
+
 An end-to-end fintech AI prototype modeled after real-world payment risk workflows (such as PayPal dispute triage, fraud-ring detection, and Responsible AI compliance). Built to run **100% locally with zero paid API keys**, with optional drop-in support for Hugging Face embeddings and live LLM providers.
 
 ## Architecture
@@ -82,6 +84,11 @@ PYTHONPATH=src .venv/Scripts/python.exe -m uvicorn payguard.api:app --reload --p
 ```
 
 Open `http://localhost:8000` in your browser.
+
+## Live Cloud Deployment
+
+- **Render (Free Tier, 1-Click Blueprint):** Connect this repo on [render.com](https://render.com) → **New → Blueprint** → Render auto-detects [render.yaml](render.yaml), builds CPU PyTorch + the synthetic SQLite DB + models, checks `/health`, and gives you a live HTTPS URL.
+- **Docker / Hugging Face Spaces / Railway:** Build and run the included [Dockerfile](Dockerfile) (`docker build -t payguard-ai . && docker run -p 7860:7860 payguard-ai`).
 
 ## Docs for Interviews & Resume
 

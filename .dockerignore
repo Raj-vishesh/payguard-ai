@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+artifacts/*.pkl
+artifacts/*.pt
+docs/
+.env
